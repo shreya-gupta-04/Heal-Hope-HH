@@ -22,148 +22,33 @@ class MindwellApp {
 
     // User Mode Toggle System
     setupUserModeToggle() {
-        // Check if user is logged in with demo account
-        const isDemoAccount = localStorage.getItem('isDemoAccount') === 'true';
-        const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
-        const savedMode = localStorage.getItem('userMode');
-        
-        // If user is logged in with demo account, they should be in demo mode
-        if (isDemoAccount && isAuthenticated) {
-            this.isRealMode = false;
-            localStorage.setItem('userMode', 'demo');
-        } else if (savedMode === 'real' && isAuthenticated && !isDemoAccount) {
-            this.isRealMode = true;
-        } else {
-            this.isRealMode = false;
-            localStorage.setItem('userMode', 'demo');
-        }
-
-        // Update toggle UI
-        this.updateToggleUI();
-        this.updateNavigationUI();
-
-        // Add event listener for toggle
-        const toggleInput = document.getElementById('userModeToggle');
-        if (toggleInput) {
-            toggleInput.checked = this.isRealMode;
-            toggleInput.addEventListener('change', this.handleModeToggle.bind(this));
-        }
-    }
-
-    handleModeToggle(event) {
-        const isChecked = event.target.checked;
-        
-        if (isChecked) {
-            // Switching to real mode - check if user is authenticated
-            const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
-            
-            if (isAuthenticated) {
-                this.switchToRealMode();
-            } else {
-                // Show login modal
-                event.target.checked = false; // Reset toggle
-                this.showLoginPrompt();
-            }
-        } else {
-            // Switching to demo mode
-            this.switchToDemoMode();
-        }
-    }
-
-    switchToRealMode() {
         this.isRealMode = true;
         localStorage.setItem('userMode', 'real');
-        this.updateNavigationUI();
-        
-        // Load user data
-        const userData = localStorage.getItem('user');
-        if (userData) {
-            this.user = JSON.parse(userData);
-        }
-        
-        createNotification('Switched to Real User Mode', 'success');
-        trackEvent('Mode Switch', { mode: 'real' });
-    }
-
-    switchToDemoMode() {
-        this.isRealMode = false;
-        localStorage.setItem('userMode', 'demo');
-        this.updateNavigationUI();
-        
-        createNotification('Switched to Demo Mode - Explore our features!', 'info');
-        trackEvent('Mode Switch', { mode: 'demo' });
-    }
-
-    showLoginPrompt() {
-        const promptModal = `
-            <div id="loginPromptModal" class="modal active">
-                <div class="modal-content" style="max-width: 500px;">
-                    <div class="modal-header">
-                        <h2><i class="fas fa-user-lock"></i> Authentication Required</h2>
-                        <span class="close" onclick="closeModal('loginPromptModal')">&times;</span>
-                    </div>
-                    <div class="prompt-content">
-                        <div class="prompt-icon">
-                            <i class="fas fa-lock"></i>
-                        </div>
-                        <h3>Access Real User Mode</h3>
-                        <p>To access real user mode with your personal data and settings, please log in to your account.</p>
-                        
-                        <div class="prompt-actions">
-                            <button class="btn btn-primary" onclick="closeModal('loginPromptModal'); showLogin();">
-                                <i class="fas fa-sign-in-alt"></i> Login to Account
-                            </button>
-                            <button class="btn btn-outline" onclick="closeModal('loginPromptModal'); showSignup();">
-                                <i class="fas fa-user-plus"></i> Create Account
-                            </button>
-                            <button class="btn btn-outline btn-small" onclick="closeModal('loginPromptModal');">
-                                <i class="fas fa-times"></i> Stay in Demo Mode
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        `;
-        
-        document.body.insertAdjacentHTML('beforeend', promptModal);
-        document.body.style.overflow = 'hidden';
-    }
-
-    updateToggleUI() {
-        const toggleInput = document.getElementById('userModeToggle');
-        if (toggleInput) {
-            toggleInput.checked = this.isRealMode;
+        // Ensure auth buttons are visible by default
+        const authButtons = document.getElementById('authButtons');
+        if (authButtons) {
+            authButtons.style.display = 'flex';
         }
     }
 
     updateNavigationUI() {
         const authButtons = document.getElementById('authButtons');
         const userInfo = document.getElementById('userInfo');
-        const demoIndicator = document.getElementById('demoIndicator');
 
-        if (this.isRealMode) {
-            // Real mode - check if user is authenticated
-            const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
-            
-            if (isAuthenticated) {
-                // Show user info
-                const userData = localStorage.getItem('user');
-                if (userData) {
-                    const user = JSON.parse(userData);
-                    this.showUserInfo(user);
-                }
-                if (authButtons) authButtons.style.display = 'none';
-                if (demoIndicator) demoIndicator.style.display = 'none';
-            } else {
-                // Show auth buttons
-                if (authButtons) authButtons.style.display = 'flex';
-                if (userInfo) userInfo.style.display = 'none';
-                if (demoIndicator) demoIndicator.style.display = 'none';
+        // Check if user is authenticated
+        const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+        
+        if (isAuthenticated) {
+            // Show user info
+            const userData = localStorage.getItem('user');
+            if (userData) {
+                const user = JSON.parse(userData);
+                this.showUserInfo(user);
             }
-        } else {
-            // Demo mode - show demo indicator
-            if (demoIndicator) demoIndicator.style.display = 'flex';
             if (authButtons) authButtons.style.display = 'none';
+        } else {
+            // Show auth buttons
+            if (authButtons) authButtons.style.display = 'flex';
             if (userInfo) userInfo.style.display = 'none';
         }
     }
@@ -179,6 +64,11 @@ class MindwellApp {
     }
 
     initializeUserMode() {
+        // Ensure buttons are visible first
+        const authButtons = document.getElementById('authButtons');
+        if (authButtons && authButtons.style.display !== 'flex') {
+            authButtons.style.display = 'flex';
+        }
         // Check authentication status and update UI accordingly
         this.checkAuthStatus();
     }
@@ -554,7 +444,7 @@ class MindwellApp {
         submitBtn.disabled = true;
 
         try {
-            const response = await fetch('http://localhost:8000/users/auth/login/', {
+            const response = await fetch('http://localhost:8001/users/auth/login/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -564,11 +454,10 @@ class MindwellApp {
                     password: data.password
                 })
             });
-
             const result = await response.json();
 
             if (result.success) {
-                createNotification('Login successful! Redirecting to dashboard...', 'success');
+                createNotification('Login successful! Welcome back.', 'success');
                 
                 // Check if this is the demo user account
                 const isDemoAccount = data.email === 'demo@mindwell.com' || 
@@ -579,23 +468,14 @@ class MindwellApp {
                 localStorage.setItem('user', JSON.stringify(result.user));
                 localStorage.setItem('isAuthenticated', 'true');
                 localStorage.setItem('loginTime', Date.now().toString());
+                localStorage.setItem('userMode', 'real');
+                localStorage.setItem('isDemoAccount', isDemoAccount ? 'true' : 'false');
                 
-                // Set user mode based on whether it's demo account
-                if (isDemoAccount) {
-                    localStorage.setItem('userMode', 'demo');
-                    localStorage.setItem('isDemoAccount', 'true');
-                    createNotification('Logged in as demo user - you\'re in demo mode!', 'info');
-                } else {
-                    localStorage.setItem('userMode', 'real');
-                    localStorage.setItem('isDemoAccount', 'false');
-                }
-                
-                // Close modal and redirect
+                // Close modal and update UI
                 this.closeModal(document.getElementById('loginModal'));
                 
-                setTimeout(() => {
-                    window.location.href = 'dashboard.html';
-                }, 1000);
+                // Update navigation UI to show dashboard button
+                this.updateAuthUI(result.user);
                 
             } else {
                 createNotification(result.message || 'Login failed. Please try again.', 'error');
@@ -613,7 +493,7 @@ class MindwellApp {
     // Quick login function - now requires manual credential entry
     async quickLogin() {
         // Show login modal instead of using hardcoded credentials
-        this.showLoginPrompt();
+        window.showLogin();
         createNotification('Please enter your credentials to log in.', 'info');
     }
 
@@ -635,7 +515,7 @@ class MindwellApp {
         submitBtn.disabled = true;
 
         try {
-            const response = await fetch('http://localhost:8000/users/auth/signup/', {
+            const response = await fetch('http://localhost:8001/users/auth/signup/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -651,19 +531,18 @@ class MindwellApp {
             const result = await response.json();
 
             if (result.success) {
-                createNotification('Account created successfully! Redirecting to dashboard...', 'success');
+                createNotification('Account created successfully! Welcome to Mindwell.', 'success');
                 
                 // Store user data with login timestamp
                 localStorage.setItem('user', JSON.stringify(result.user));
                 localStorage.setItem('isAuthenticated', 'true');
                 localStorage.setItem('loginTime', Date.now().toString());
                 
-                // Close modal and redirect
+                // Close modal and update UI
                 this.closeModal(document.getElementById('signupModal'));
                 
-                setTimeout(() => {
-                    window.location.href = 'dashboard.html';
-                }, 1000);
+                // Update navigation UI to show dashboard button
+                this.updateAuthUI(result.user);
                 
             } else {
                 createNotification(result.message || 'Signup failed. Please try again.', 'error');
@@ -680,40 +559,91 @@ class MindwellApp {
 
     // Check authentication status
     async checkAuthStatus() {
-        try {
-            const response = await fetch('http://localhost:8000/users/auth/status/');
-            const result = await response.json();
-
-            if (result.authenticated) {
+        // First check localStorage - this is the source of truth
+        const isAuthenticated = localStorage.getItem('isAuthenticated');
+        const userData = localStorage.getItem('user');
+        
+        if (isAuthenticated === 'true' && userData) {
+            try {
+                const user = JSON.parse(userData);
                 // User is logged in, update UI
-                this.updateAuthUI(result.user);
+                this.updateAuthUI(user);
+                return;
+            } catch (e) {
+                console.error('Error parsing user data:', e);
+            }
+        }
+        
+        // Only try backend if no local auth data exists
+        try {
+            const response = await fetch('http://localhost:8001/users/auth/status/', {
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+            
+            if (response.ok) {
+                const result = await response.json();
+                if (result.authenticated) {
+                    // User is logged in, update UI
+                    this.updateAuthUI(result.user);
+                } else {
+                    // User is not logged in, show buttons
+                    this.updateAuthUI(null);
+                }
             } else {
-                // User is not logged in, clear any stale data
-                localStorage.removeItem('user');
-                localStorage.removeItem('isAuthenticated');
+                // Backend didn't return OK, so just show login/signup buttons
+                // DON'T clear localStorage - keep the user logged in locally
+                if (!isAuthenticated || !userData) {
+                    this.updateAuthUI(null);
+                }
             }
         } catch (error) {
             console.error('Auth check failed:', error);
-            // Fallback to local storage check
-            const isAuthenticated = localStorage.getItem('isAuthenticated');
-            if (isAuthenticated === 'true') {
-                const user = JSON.parse(localStorage.getItem('user') || '{}');
-                this.updateAuthUI(user);
+            // Backend is unreachable, use localStorage as source of truth
+            // If user has local auth data, keep them logged in
+            if (isAuthenticated === 'true' && userData) {
+                try {
+                    const user = JSON.parse(userData);
+                    this.updateAuthUI(user);
+                } catch (e) {
+                    this.updateAuthUI(null);
+                }
+            } else {
+                this.updateAuthUI(null);
             }
         }
     }
 
     // Update UI for authenticated users
     updateAuthUI(user) {
-        const authButtons = document.querySelector('.auth-buttons');
-        if (authButtons && user.full_name) {
-            authButtons.innerHTML = `
-                <div class="user-menu">
-                    <span class="user-greeting">Hello, ${user.first_name}!</span>
-                    <a href="dashboard.html" class="btn btn-primary">Dashboard</a>
-                    <button class="btn btn-outline" onclick="logout()">Logout</button>
-                </div>
-            `;
+        const authButtons = document.getElementById('authButtons');
+        const userInfo = document.getElementById('userInfo');
+        const userName = document.getElementById('userName');
+
+        if (user && (user.full_name || user.first_name || user.email)) {
+            const displayName = user.first_name || user.full_name || user.email;
+            if (authButtons) {
+                authButtons.style.display = 'flex';
+                authButtons.innerHTML = `
+                    <span style="color: var(--gray-700); font-weight: 500; font-size: var(--text-sm);">Welcome, ${displayName}!</span>
+                    <button class="btn btn-primary" onclick="window.location.href='dashboard.html'">Open Dashboard</button>
+                `;
+            }
+            if (userInfo) {
+                userInfo.style.display = 'none';
+            }
+        } else {
+            // Ensure buttons are visible when user is not authenticated
+            if (authButtons) {
+                authButtons.style.display = 'flex';
+                authButtons.innerHTML = `
+                    <button class="btn btn-outline" onclick="showLogin()">Login</button>
+                    <button class="btn btn-primary" onclick="showSignup()">Sign Up</button>
+                `;
+            }
+            if (userInfo) userInfo.style.display = 'none';
         }
     }
 
@@ -924,7 +854,7 @@ function bookSession() {
 }
 
 function showSelfCheck() {
-    showSelfAssessmentModal();
+    window.location.href = 'assessment.html';
 }
 
 function navigateToService(service) {
@@ -3062,7 +2992,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // Global logout function
 async function logout() {
     try {
-        const response = await fetch('http://localhost:8000/users/auth/logout/', {
+        const response = await fetch('http://localhost:8001/users/auth/logout/', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

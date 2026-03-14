@@ -94,6 +94,13 @@
     align-items: center;
     justify-content: center;
     gap: var(--spacing-2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sidebar-header .logo:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
 }
 
 .logo-icon {

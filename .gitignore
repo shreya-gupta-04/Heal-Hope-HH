@@ -146,3 +146,8 @@ static_root/
 secret_key.txt
 *.pem
 *.key
+
+
+.env
+.env.example
+.env.local

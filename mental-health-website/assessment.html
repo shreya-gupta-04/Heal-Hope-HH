@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBT Assessment - Mindwell</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #2563eb;
+            --primary-light: #60a5fa;
+            --secondary: #059669;
+            --accent: #7c3aed;
+            --accent-light: #a78bfa;
+            --bg: #f0f4ff;
+            --white: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --shadow-lg: 0 10px 40px rgba(37, 99, 235, 0.12);
+            --shadow-xl: 0 20px 60px rgba(37, 99, 235, 0.15);
+            --radius-xl: 1.25rem;
+            --radius-2xl: 2rem;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            color: var(--gray-800);
+        }
+
+        /* Background decoration */
+        .bg-decoration {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.07;
+        }
+        .bg-circle-1 { width: 600px; height: 600px; background: var(--primary); top: -200px; right: -200px; }
+        .bg-circle-2 { width: 400px; height: 400px; background: var(--accent); bottom: -100px; left: -100px; }
+        .bg-circle-3 { width: 300px; height: 300px; background: var(--secondary); top: 50%; left: 40%; }
+
+        /* Header */
+        .assessment-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+        .header-logo i { font-size: 1.5rem; }
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            border: 1.5px solid var(--gray-200);
+            border-radius: 50px;
+            background: transparent;
+            color: var(--gray-700);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .back-btn:hover { border-color: var(--primary); color: var(--primary); background: #eff6ff; }
+
+        /* Main container */
+        .assessment-container {
+            position: relative;
+            z-index: 1;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+        }
+
+        /* Intro section */
+        .assessment-intro {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.6s ease both;
+        }
+        .intro-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+            border: 1px solid #bfdbfe;
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+        .assessment-intro h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: var(--gray-900);
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+        .assessment-intro h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .assessment-intro p {
+            color: var(--gray-500);
+            font-size: 1.05rem;
+            max-width: 520px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.7;
+        }
+
+        /* Progress bar */
+        .progress-container {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 1.25rem 1.75rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+            animation: fadeInUp 0.6s 0.1s ease both;
+        }
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        .progress-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+        .progress-count {
+            font-size: 0.85rem;
+            color: var(--gray-400);
+            font-weight: 500;
+        }
+        .progress-bar-track {
+            height: 8px;
+            background: var(--gray-100);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 50px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 0%;
+        }
+        .section-indicators {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+        .section-dot {
+            flex: 1;
+            height: 3px;
+            background: var(--gray-200);
+            border-radius: 50px;
+            transition: background 0.3s;
+        }
+        .section-dot.active { background: var(--primary); }
+        .section-dot.completed { background: var(--secondary); }
+
+        /* Question card */
+        .question-card {
+            background: white;
+            border-radius: var(--radius-2xl);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.5s ease both;
+            display: none;
+        }
+        .question-card.active { display: block; }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.3rem 0.85rem;
+            border-radius: 50px;
+            margin-bottom: 1.25rem;
+        }
+        .tag-mood { background: #fef3c7; color: #d97706; }
+        .tag-anxiety { background: #fce7f3; color: #db2777; }
+        .tag-depression { background: #ede9fe; color: #7c3aed; }
+        .tag-stress { background: #dcfce7; color: #16a34a; }
+        .tag-sleep { background: #e0f2fe; color: #0284c7; }
+        .tag-behavior { background: #fff7ed; color: #ea580c; }
+        .tag-thoughts { background: #f0fdf4; color: #15803d; }
+        .tag-goals { background: #fdf4ff; color: #a21caf; }
+
+        .question-number {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+        .question-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+        .question-subtitle {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            margin-bottom: 1.75rem;
+            line-height: 1.6;
+        }
+
+        /* Options */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .options-grid.two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-xl);
+            background: var(--gray-50);
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .option-btn:hover { border-color: var(--primary-light); transform: translateY(-1px); box-shadow: 0 4px 15px rgba(37,99,235,0.1); }
+        .option-btn:hover::before { opacity: 1; }
+        .option-btn.selected { border-color: var(--primary); background: linear-gradient(135deg, #eff6ff, #f5f3ff); box-shadow: 0 4px 20px rgba(37,99,235,0.15); }
+        .option-btn.selected .option-radio { background: var(--primary); border-color: var(--primary); }
+        .option-btn.selected .option-radio::after { opacity: 1; }
+        .option-radio {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--gray-300);
+            border-radius: 50%;
+            flex-shrink: 0;
+            position: relative;
+            transition: all 0.2s;
+            z-index: 1;
+        }
+        .option-radio::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .option-content { z-index: 1; }
+        .option-label {
+            font-weight: 600;
+            color: var(--gray-800);
+            font-size: 0.95rem;
+            display: block;
+        }
+        .option-desc {
+            font-size: 0.82rem;
+            color: var(--gray-400);
+            margin-top: 0.15rem;
+        }
+        .option-emoji { font-size: 1.3rem; flex-shrink: 0; z-index: 1; }
+
+        /* Slider question */
+        .slider-container { padding: 0.5rem 0; }
+        .slider-value-display {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .slider-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+        .slider-label-text { font-size: 0.9rem; color: var(--gray-400); margin-top: 0.25rem; }
+        .custom-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 50px;
+            background: var(--gray-200);
+            outline: none;
+            cursor: pointer;
+            margin-bottom: 0.75rem;
+        }
+        .custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37,99,235,0.4);
+            transition: transform 0.15s;
+        }
+        .custom-slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
+        .slider-ticks {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--gray-400);
+            padding: 0 2px;
+        }
+
+        /* Multi-select */
+        .multiselect-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.65rem;
+        }
+        .check-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.85rem 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-xl);
+            background: var(--gray-50);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+        .check-btn:hover { border-color: var(--primary-light); background: #eff6ff; }
+        .check-btn.selected { border-color: var(--primary); background: linear-gradient(135deg, #eff6ff, #f5f3ff); }
+        .check-box {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gray-300);
+            border-radius: 6px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-size: 0.7rem;
+            color: transparent;
+        }
+        .check-btn.selected .check-box { background: var(--primary); border-color: var(--primary); color: white; }
+        .check-label { font-size: 0.88rem; font-weight: 500; color: var(--gray-700); }
+
+        /* Textarea */
+        .assessment-textarea {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-xl);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--gray-800);
+            background: var(--gray-50);
+            resize: vertical;
+            min-height: 120px;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+        .assessment-textarea:focus { border-color: var(--primary); background: white; }
+        .textarea-hint { font-size: 0.8rem; color: var(--gray-400); margin-top: 0.5rem; }
+
+        /* Navigation buttons */
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn-prev {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 50px;
+            background: white;
+            color: var(--gray-600);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-prev:hover { border-color: var(--gray-400); color: var(--gray-800); }
+        .btn-prev:disabled { opacity: 0.4; cursor: not-allowed; }
+        .btn-next {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(37,99,235,0.35);
+            margin-left: auto;
+        }
+        .btn-next:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,99,235,0.4); }
+        .btn-next:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        /* Results page */
+        .results-page {
+            display: none;
+            animation: fadeInUp 0.6s ease both;
+        }
+        .results-page.active { display: block; }
+
+        .results-header-card {
+            background: white;
+            border-radius: var(--radius-2xl);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-xl);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .results-emoji { font-size: 3.5rem; margin-bottom: 1rem; }
+        .results-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+        .results-subtitle { color: var(--gray-500); font-size: 1rem; margin-bottom: 1.5rem; }
+
+        .score-ring-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        .score-ring-item { text-align: center; }
+        .score-ring {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+        }
+        .score-ring.low { background: linear-gradient(135deg, #d1fae5, #a7f3d0); color: #059669; }
+        .score-ring.moderate { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #d97706; }
+        .score-ring.high { background: linear-gradient(135deg, #fee2e2, #fca5a5); color: #dc2626; }
+        .score-ring-num { font-size: 1.6rem; font-weight: 800; }
+        .score-ring-max { font-size: 0.7rem; opacity: 0.7; }
+        .score-ring-label { font-size: 0.82rem; font-weight: 600; color: var(--gray-600); }
+
+        .severity-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-top: 1rem;
+        }
+        .severity-badge.low { background: #d1fae5; color: #059669; }
+        .severity-badge.moderate { background: #fef3c7; color: #d97706; }
+        .severity-badge.high { background: #fee2e2; color: #dc2626; }
+
+        /* Recommendations */
+        .recommendations-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .rec-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+        }
+        .rec-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+        .rec-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--gray-800); margin-bottom: 0.35rem; }
+        .rec-card p { font-size: 0.82rem; color: var(--gray-500); line-height: 1.6; }
+
+        /* CBT Plan preview */
+        .cbt-plan-card {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: var(--radius-2xl);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        .cbt-plan-card h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .cbt-plan-card p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.5rem; }
+        .techniques-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .technique-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255,255,255,0.07);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+        }
+        .technique-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .technique-item h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.1rem; }
+        .technique-item p { font-size: 0.78rem; color: #94a3b8; }
+
+        /* Action buttons */
+        .results-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn-primary-action {
+            flex: 1;
+            min-width: 200px;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(37,99,235,0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .btn-primary-action:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,99,235,0.4); }
+        .btn-secondary-action {
+            flex: 1;
+            min-width: 160px;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 50px;
+            background: white;
+            color: var(--gray-700);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .btn-secondary-action:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .assessment-container { padding: 1.5rem 1rem 3rem; }
+            .question-card { padding: 1.75rem 1.25rem; }
+            .multiselect-grid { grid-template-columns: 1fr; }
+            .options-grid.two-col { grid-template-columns: 1fr; }
+            .recommendations-grid { grid-template-columns: 1fr; }
+            .results-actions { flex-direction: column; }
+            .score-ring-container { gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-decoration">
+        <div class="bg-circle bg-circle-1"></div>
+        <div class="bg-circle bg-circle-2"></div>
+        <div class="bg-circle bg-circle-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="assessment-header">
+        <a href="index.html" class="header-logo">
+            <i class="fas fa-heart"></i>
+            <span>Mindwell</span>
+        </a>
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Home
+        </a>
+    </header>
+
+    <div class="assessment-container">
+
+        <!-- Intro -->
+        <div class="assessment-intro" id="introSection">
+            <div class="intro-badge">
+                <i class="fas fa-clipboard-check"></i>
+                CBT Mental Health Assessment
+            </div>
+            <h1>Understand Your <span>Mental Health</span></h1>
+            <p>Answer 12 questions to get a personalized CBT plan tailored to your needs. Takes about 5 minutes.</p>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-container" id="progressContainer" style="display:none;">
+            <div class="progress-header">
+                <span class="progress-label" id="progressLabel">Section 1 of 4 — Emotional State</span>
+                <span class="progress-count" id="progressCount">Question 1 of 12</span>
+            </div>
+            <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+            <div class="section-indicators">
+                <div class="section-dot" id="dot-0"></div>
+                <div class="section-dot" id="dot-1"></div>
+                <div class="section-dot" id="dot-2"></div>
+                <div class="section-dot" id="dot-3"></div>
+            </div>
+        </div>
+
+        <!-- START CARD -->
+        <div class="question-card active" id="startCard">
+            <div class="section-tag tag-goals"><i class="fas fa-star"></i> Let's Begin</div>
+            <div class="question-text">Welcome to your CBT Assessment</div>
+            <p class="question-subtitle">This assessment covers 4 areas: emotional state, thought patterns, behavioral challenges, and your goals. Your responses are private and help generate a personalized plan.</p>
+            <div class="options-grid" style="margin-top: 1.5rem;">
+                <button class="option-btn selected" onclick="selectOption(this, 'ready', 'start')">
+                    <span class="option-emoji">✨</span>
+                    <div class="option-content">
+                        <span class="option-label">I'm ready to start</span>
+                        <span class="option-desc">Let's get personalized insights</span>
+                    </div>
+                    <div class="option-radio"><div></div></div>
+                </button>
+            </div>
+            <div class="nav-buttons" style="margin-top: 2rem;">
+                <button class="btn-next" onclick="startAssessment()">
+                    Start Assessment <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Q1: Mood -->
+        <div class="question-card" id="q1">
+            <div class="section-tag tag-mood"><i class="fas fa-smile"></i> Emotional State</div>
+            <div class="question-number">Question 1 of 12</div>
+            <div class="question-text">How has your overall mood been in the past 2 weeks?</div>
+            <p class="question-subtitle">Think about how you've been feeling most of the time, not just today.</p>
+            <div class="options-grid">
+                <button class="option-btn" onclick="selectOption(this, 'great', 'q1')">
+                    <span class="option-emoji">😄</span>
+                    <div class="option-content"><span class="option-label">Mostly positive</span><span class="option-desc">Feeling good and upbeat</span></div>
+                    <div class="option-radio"></div>
+                </button>
+                <button class="option-btn" onclick="selectOption(this, 'okay', 'q1')">
+                    <span class="option-emoji">😐</span>
+                    <div class="option-content"><span class="option-label">Mixed / Neutral</span><span class="option-desc">Some good, some bad days</span></div>
+                    <div class="option-radio"></div>
+                </button>
+                <button class="option-btn" onclick="selectOption(this, 'low', 'q1')">
+                    <span class="option-emoji">😔</span>
+                    <div class="option-content"><span class="option-label">Mostly low</span><span class="option-desc">Feeling down or sad often</span></div>
+                    <div class="option-radio"></div>
+                </button>
+                <button class="option-btn" onclick="selectOption(this, 'very_low', 'q1')">
+                    <span class="option-emoji">😞</span>
+                    <div class="option-content"><span class="option-label">Very low</span><span class="option-desc">Struggling significantly</span></div>
+                    <div class="option-radio"></div>
+                </button>
+            </div>
+            <div class="nav-buttons" style="margin-top: 2rem;">
+                <button class="btn-prev" onclick="prevQuestion()" disabled><i class="fas fa-arrow-left"></i> Back</button>
+                <button class="btn-next" onclick="nextQuestion('q1')" disabled>Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Q2: Anxiety -->
+        <div class="question-card" id="q2">
+            <div class="section-tag tag-anxiety"><i class="fas fa-heartbeat"></i> Anxiety</div>
+            <div class="question-number">Question 2 of 12</div>
+            <div class="question-text">How often do you experience anxiety or worry?</div>
+            <p class="question-subtitle">This includes feeling nervous, restless, or having racing thoughts.</p>
+            <div class="options-grid">
+                <button class="option-btn" onclick="selectOption(this, 'rarely', 'q2')">
+                    <span class="option-emoji">🌿</span>
+                    <div class="option-content"><span class="option-label">Rarely</span><span class="option-desc">Only in specific stressful situations</span></div>
+                    <div class="option-radio"></div>
+                </button>
+                <button class="option-btn" onclick="selectOption(this, 'sometimes', 'q2')">
+                    <span class="option-emoji">🌤</span>
+                    <div class="option-content"><span class="option-label">Sometimes</span><span class="option-desc">A few times per week</span></div>
+                    <div class="option-radio"></div>
+                </button>
+                <button class="option-btn" onclick="selectOption(this, 'often', 'q2')">
+                    <span class="option-emoji">⛅</span>
+                    <div class="option-content"><span class="option-label">Often</span><span class="option-desc">Most days, affects my routine</span></div>
+                    <div class="option-radio"></div>
+                </button>
+                <button class="option-btn" onclick="selectOption(this, 'always', 'q2')">
+                    <span class="option-emoji">🌩</span>
+                    <div class="option-content"><span class="option-label">Almost always</span><span class="option-desc">Constant, overwhelming worry</span></div>
+                    <div class="option-radio"></div>
+                </button>
+            </div>
+            <div class="nav-buttons" style="margin-top: 2rem;">
+                <button class="btn-prev" onclick="prevQuestion()"><i class="fas fa-arrow-left"></i> Back</button>
+                <button class="btn-next" onclick="nextQuestion('q2')" disabled>Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Q3: Stress Level (Slider) -->
+        <div class="question-card" id="q3">
+            <div class="section-tag tag-stress"><i class="fas fa-fire"></i> Stress</div>
+            <div class="question-number">Question 3 of 12</div>
+            <div class="question-text">Rate your current stress level</div>
+            <p class="question-subtitle">1 = Completely relaxed, 10 = Extremely stressed</p>
+            <div class="slider-container">
+                <div class="slider-value-display">
+                    <div class="slider-number" id="stressNum">5</div>
+                    <div class="slider-label-text" id="stressText">Moderate stress</div>
+                </div>
+                <input type="range" class="custom-slider" id="stressSlider" min="1" max="10" value="5" oninput="updateSlider()">
+                <div class="slider-ticks">
+                    <span>1 — Calm</span>
+                    <span>5 — Moderate</span>
+                    <span>10 — Overwhelmed</span>
+                </div>
+            </div>
+            <div class="nav-buttons" style="margin-top: 2rem;">
+                <button class="btn-prev" onclick="prevQuestion()"><i class="fas fa-arrow-left"></i> Back</button>
+                <button class="btn-next" onclick="nextQuestion('q3')">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Q4: Sleep -->
+        <div class="question-card" id="q4">
+            <div class="section-tag tag-sleep"><i class="fas fa-moon"></i> Sleep</div>
+            <div class="question-number">Question 4 of 12</div>
+            <div class="question-text">How is your sleep quality?</div>
+            <p class="question-subtitle">Over the past 2 weeks, how would you describe your sleep?</p>
+            <div class="options-grid">
+                <button class="option-btn" onclick="selectOption(this, 'good', 'q4')">
+                    <span class="option-emoji">😴</span>
+                    <div class="option-content"><span class="option-label">Good</span><span class="option-desc">7–9 hours, feel rested</span></div>
+                    <div class="option-radio"></div>
+                </button>
+                <button class="option-btn" onclick="selectOption(this, 'fair', 'q4')">
+                    <span class="option-emoji">🌙</span>
+                    <div class="option-content"><span class="option-label">Fair</span><span class="option-desc">Some nights are difficult</span></div>
+                    <div class="option-radio"></div>
+                </button>
+                <button class="option-btn" onclick="selectOption(this, 'poor', 'q4')">
+                    <span class="option-emoji">😵</span>
+                    <div class="option-content"><span class="option-label">Poor</span><span class="option-desc">Trouble falling/staying asleep</span></div>
+                    <div class="option-radio"></div>
+                </button>
+                <button class="option-btn" onclick="selectOption(this, 'very_poor', 'q4')">
+                    <span class="option-emoji">🥱</span>
+                    <div class="option-content"><span class="option-label">Very poor</span><span class="option-desc">Severe insomnia or oversleeping</span></div>
+                    <div class="option-radio"></div>
+                </button>
+            </div>
+            <div class="nav-buttons" style="margin-top: 2rem;">
+                <button class="btn-prev" onclick="prevQuestion()"><i class="fas fa-arrow-left"></i> Back</button>
+                <button class="btn-next" onclick="nextQuestion('q4')" disabled>Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Q5: Cognitive distortions -->
+        <div class="question-card" id="q5">
+            <div class="section-tag tag-thoughts"><i class="fas fa-brain"></i> Thought Patterns</div>
+            <div class="question-number">Question 5 of 12</div>
+            <div class="question-text">Which thought patterns do you notice in yourself?</div>
+            <p class="question-subtitle">Select all that apply — these are common thinking styles that CBT addresses.</p>
+            <div class="multiselect-grid" id="q5options">
+                <button class="check-btn" onclick="toggleCheck(this, 'catastrophizing', 'q5')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">😰 Catastrophizing (expecting worst)</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'all_or_nothing', 'q5')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">⚫ All-or-nothing thinking</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'mind_reading', 'q5')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">🔮 Mind reading others' thoughts</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'overgeneralizing', 'q5')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">🔁 Overgeneralizing from one event</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'self_blame', 'q5')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">😔 Excessive self-blame</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'filtering', 'q5')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">🔍 Focusing only on negatives</span>
+                </button>
+            </div>
+            <div class="nav-buttons" style="margin-top: 2rem;">
+                <button class="btn-prev" onclick="prevQuestion()"><i class="fas fa-arrow-left"></i> Back</button>
+                <button class="btn-next" onclick="nextQuestion('q5')">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Q6: Depression symptoms -->
+        <div class="question-card" id="q6">
+            <div class="section-tag tag-depression"><i class="fas fa-cloud"></i> Depression</div>
+            <div class="question-number">Question 6 of 12</div>
+            <div class="question-text">Have you lost interest in activities you used to enjoy?</div>
+            <p class="question-subtitle">This is one of the key indicators that helps personalize your CBT plan.</p>
+            <div class="options-grid">
+                <button class="option-btn" onclick="selectOption(this, 'not_at_all', 'q6')">
+                    <span class="option-emoji">✅</span>
+                    <div class="option-content"><span class="option-label">Not at all</span><span class="option-desc">Still enjoy my usual activities</span></div>
+                    <div class="option-radio"></div>
+                </button>
+                <button class="option-btn" onclick="selectOption(this, 'slightly', 'q6')">
+                    <span class="option-emoji">🟡</span>
+                    <div class="option-content"><span class="option-label">Slightly</span><span class="option-desc">A little less motivated</span></div>
+                    <div class="option-radio"></div>
+                </button>
+                <button class="option-btn" onclick="selectOption(this, 'moderately', 'q6')">
+                    <span class="option-emoji">🟠</span>
+                    <div class="option-content"><span class="option-label">Moderately</span><span class="option-desc">Many things feel uninteresting</span></div>
+                    <div class="option-radio"></div>
+                </button>
+                <button class="option-btn" onclick="selectOption(this, 'severely', 'q6')">
+                    <span class="option-emoji">🔴</span>
+                    <div class="option-content"><span class="option-label">Severely</span><span class="option-desc">Nothing feels enjoyable anymore</span></div>
+                    <div class="option-radio"></div>
+                </button>
+            </div>
+            <div class="nav-buttons" style="margin-top: 2rem;">
+                <button class="btn-prev" onclick="prevQuestion()"><i class="fas fa-arrow-left"></i> Back</button>
+                <button class="btn-next" onclick="nextQuestion('q6')" disabled>Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Q7: Behavioral challenges -->
+        <div class="question-card" id="q7">
+            <div class="section-tag tag-behavior"><i class="fas fa-running"></i> Behavior</div>
+            <div class="question-number">Question 7 of 12</div>
+            <div class="question-text">What behavioral challenges do you face?</div>
+            <p class="question-subtitle">Select all that apply to your daily life.</p>
+            <div class="multiselect-grid" id="q7options">
+                <button class="check-btn" onclick="toggleCheck(this, 'avoidance', 'q7')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">🚪 Avoiding difficult situations</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'procrastination', 'q7')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">⏰ Procrastination</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'social_withdrawal', 'q7')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">🚶 Social withdrawal</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'impulsivity', 'q7')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">⚡ Impulsive reactions</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'overworking', 'q7')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">💼 Overworking / burnout</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'unhealthy_habits', 'q7')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">🍔 Unhealthy coping habits</span>
+                </button>
+            </div>
+            <div class="nav-buttons" style="margin-top: 2rem;">
+                <button class="btn-prev" onclick="prevQuestion()"><i class="fas fa-arrow-left"></i> Back</button>
+                <button class="btn-next" onclick="nextQuestion('q7')">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Q8: Physical symptoms -->
+        <div class="question-card" id="q8">
+            <div class="section-tag tag-anxiety"><i class="fas fa-heartbeat"></i> Physical</div>
+            <div class="question-number">Question 8 of 12</div>
+            <div class="question-text">Do you experience physical symptoms related to stress or anxiety?</div>
+            <p class="question-subtitle">Physical symptoms are often connected to mental health.</p>
+            <div class="options-grid two-col">
+                <button class="option-btn" onclick="selectOption(this, 'none', 'q8')">
+                    <span class="option-emoji">💪</span>
+                    <div class="option-content"><span class="option-label">None</span><span class="option-desc">No physical symptoms</span></div>
+                    <div class="option-radio"></div>
+                </button>
+                <button class="option-btn" onclick="selectOption(this, 'mild', 'q8')">
+                    <span class="option-emoji">😅</span>
+                    <div class="option-content"><span class="option-label">Mild</span><span class="option-desc">Occasional tension/headaches</span></div>
+                    <div class="option-radio"></div>
+                </button>
+                <button class="option-btn" onclick="selectOption(this, 'moderate', 'q8')">
+                    <span class="option-emoji">😓</span>
+                    <div class="option-content"><span class="option-label">Moderate</span><span class="option-desc">Frequent physical discomfort</span></div>
+                    <div class="option-radio"></div>
+                </button>
+                <button class="option-btn" onclick="selectOption(this, 'severe', 'q8')">
+                    <span class="option-emoji">🤕</span>
+                    <div class="option-content"><span class="option-label">Severe</span><span class="option-desc">Significantly impacts daily life</span></div>
+                    <div class="option-radio"></div>
+                </button>
+            </div>
+            <div class="nav-buttons" style="margin-top: 2rem;">
+                <button class="btn-prev" onclick="prevQuestion()"><i class="fas fa-arrow-left"></i> Back</button>
+                <button class="btn-next" onclick="nextQuestion('q8')" disabled>Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Q9: Relationships -->
+        <div class="question-card" id="q9">
+            <div class="section-tag tag-mood"><i class="fas fa-users"></i> Relationships</div>
+            <div class="question-number">Question 9 of 12</div>
+            <div class="question-text">How are your relationships with others?</div>
+            <p class="question-subtitle">Including family, friends, or romantic partners.</p>
+            <div class="options-grid">
+                <button class="option-btn" onclick="selectOption(this, 'strong', 'q9')">
+                    <span class="option-emoji">❤️</span>
+                    <div class="option-content"><span class="option-label">Strong & supportive</span><span class="option-desc">Good connections, feel supported</span></div>
+                    <div class="option-radio"></div>
+                </button>
+                <button class="option-btn" onclick="selectOption(this, 'strained', 'q9')">
+                    <span class="option-emoji">😬</span>
+                    <div class="option-content"><span class="option-label">Some tension</span><span class="option-desc">Occasional conflict or distance</span></div>
+                    <div class="option-radio"></div>
+                </button>
+                <button class="option-btn" onclick="selectOption(this, 'difficult', 'q9')">
+                    <span class="option-emoji">💔</span>
+                    <div class="option-content"><span class="option-label">Difficult</span><span class="option-desc">Frequent conflicts or isolation</span></div>
+                    <div class="option-radio"></div>
+                </button>
+                <button class="option-btn" onclick="selectOption(this, 'isolated', 'q9')">
+                    <span class="option-emoji">🏝️</span>
+                    <div class="option-content"><span class="option-label">Isolated</span><span class="option-desc">Feeling very alone</span></div>
+                    <div class="option-radio"></div>
+                </button>
+            </div>
+            <div class="nav-buttons" style="margin-top: 2rem;">
+                <button class="btn-prev" onclick="prevQuestion()"><i class="fas fa-arrow-left"></i> Back</button>
+                <button class="btn-next" onclick="nextQuestion('q9')" disabled>Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Q10: Coping -->
+        <div class="question-card" id="q10">
+            <div class="section-tag tag-behavior"><i class="fas fa-shield-alt"></i> Coping</div>
+            <div class="question-number">Question 10 of 12</div>
+            <div class="question-text">How do you currently cope with stress or difficult emotions?</div>
+            <p class="question-subtitle">Select your most common coping strategies.</p>
+            <div class="multiselect-grid" id="q10options">
+                <button class="check-btn" onclick="toggleCheck(this, 'exercise', 'q10')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">🏃 Exercise or movement</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'talking', 'q10')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">💬 Talking to someone</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'journaling', 'q10')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">📝 Journaling or writing</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'distraction', 'q10')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">📺 Distraction (TV, games)</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'isolation', 'q10')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">🛏️ Withdrawing / sleeping</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'none_coping', 'q10')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">❓ I don't know how to cope</span>
+                </button>
+            </div>
+            <div class="nav-buttons" style="margin-top: 2rem;">
+                <button class="btn-prev" onclick="prevQuestion()"><i class="fas fa-arrow-left"></i> Back</button>
+                <button class="btn-next" onclick="nextQuestion('q10')">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Q11: Goals -->
+        <div class="question-card" id="q11">
+            <div class="section-tag tag-goals"><i class="fas fa-bullseye"></i> Your Goals</div>
+            <div class="question-number">Question 11 of 12</div>
+            <div class="question-text">What do you most want to improve?</div>
+            <p class="question-subtitle">Select your top priorities for therapy.</p>
+            <div class="multiselect-grid" id="q11options">
+                <button class="check-btn" onclick="toggleCheck(this, 'reduce_anxiety', 'q11')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">😌 Reduce anxiety</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'improve_mood', 'q11')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">☀️ Improve mood</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'better_sleep', 'q11')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">🌙 Better sleep</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'relationships', 'q11')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">❤️ Better relationships</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'self_esteem', 'q11')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">💪 Build self-esteem</span>
+                </button>
+                <button class="check-btn" onclick="toggleCheck(this, 'stress_mgmt', 'q11')">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <span class="check-label">🧘 Manage stress better</span>
+                </button>
+            </div>
+            <div class="nav-buttons" style="margin-top: 2rem;">
+                <button class="btn-prev" onclick="prevQuestion()"><i class="fas fa-arrow-left"></i> Back</button>
+                <button class="btn-next" onclick="nextQuestion('q11')">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Q12: Open ended -->
+        <div class="question-card" id="q12">
+            <div class="section-tag tag-goals"><i class="fas fa-pen"></i> Final Step</div>
+            <div class="question-number">Question 12 of 12</div>
+            <div class="question-text">Is there anything else you'd like us to know?</div>
+            <p class="question-subtitle">Any specific situations, triggers, or concerns you want your CBT plan to address. (Optional)</p>
+            <textarea class="assessment-textarea" id="q12text" placeholder="E.g. I get very anxious before presentations at work, or I've been dealing with grief after losing someone close..."></textarea>
+            <p class="textarea-hint"><i class="fas fa-lock"></i> This is completely confidential and helps personalize your plan.</p>
+            <div class="nav-buttons" style="margin-top: 2rem;">
+                <button class="btn-prev" onclick="prevQuestion()"><i class="fas fa-arrow-left"></i> Back</button>
+                <button class="btn-next" onclick="submitAssessment()">
+                    <i class="fas fa-magic"></i> Generate My Plan
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULTS PAGE -->
+        <div class="results-page" id="resultsPage">
+
+            <div class="results-header-card">
+                <div class="results-emoji" id="resultsEmoji">🌱</div>
+                <div class="results-title" id="resultsTitle">Your Assessment Results</div>
+                <div class="results-subtitle" id="resultsSubtitle">Based on your responses, here's your mental health snapshot</div>
+
+                <div class="score-ring-container" id="scoreRings"></div>
+
+                <div class="severity-badge" id="severityBadge">
+                    <i class="fas fa-circle"></i>
+                    <span id="severityText">Calculating...</span>
+                </div>
+            </div>
+
+            <!-- CBT Plan -->
+            <div class="cbt-plan-card" id="cbtPlanCard">
+                <h2>✨ Your Personalized CBT Plan</h2>
+                <p>Based on your responses, we recommend these evidence-based techniques:</p>
+                <div class="techniques-list" id="techniquesList"></div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="recommendations-grid" id="recommendationsGrid"></div>
+
+            <!-- Actions -->
+            <div class="results-actions">
+                <button class="btn-primary-action" onclick="goToDashboard()">
+                    <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                </button>
+                <button class="btn-secondary-action" onclick="window.print()">
+                    <i class="fas fa-download"></i> Save Results
+                </button>
+                <button class="btn-secondary-action" onclick="retakeAssessment()">
+                    <i class="fas fa-redo"></i> Retake
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Assessment state
+        const questions = ['startCard', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10', 'q11', 'q12'];
+        let currentQ = 0;
+        const answers = {};
+        const multiAnswers = { q5: [], q7: [], q10: [], q11: [] };
+
+        const sections = [
+            { name: 'Emotional State', qs: [1,2,3,4] },
+            { name: 'Thought Patterns', qs: [5,6] },
+            { name: 'Behavioral', qs: [7,8,9,10] },
+            { name: 'Goals & Context', qs: [11,12] }
+        ];
+
+        const stressLabels = {
+            1: 'Completely calm', 2: 'Very relaxed', 3: 'Slightly stressed',
+            4: 'Mildly stressed', 5: 'Moderate stress', 6: 'Noticeably stressed',
+            7: 'Quite stressed', 8: 'Very stressed', 9: 'Severely stressed',
+            10: 'Overwhelmed'
+        };
+
+        function startAssessment() {
+            document.getElementById('startCard').classList.remove('active');
+            document.getElementById('progressContainer').style.display = 'block';
+            currentQ = 1;
+            showQuestion(currentQ);
+            updateProgress();
+        }
+
+        function showQuestion(index) {
+            questions.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.remove('active');
+            });
+            const target = document.getElementById(questions[index]);
+            if (target) {
+                target.classList.add('active');
+                target.style.animation = 'none';
+                target.offsetHeight;
+                target.style.animation = 'slideIn 0.4s ease both';
+            }
+        }
+
+        function updateProgress() {
+            const total = 12;
+            const pct = ((currentQ) / total) * 100;
+            document.getElementById('progressFill').style.width = pct + '%';
+            document.getElementById('progressCount').textContent = `Question ${currentQ} of ${total}`;
+
+            // Section label
+            let sectionName = 'Emotional State';
+            let sectionIdx = 0;
+            for (let i = 0; i < sections.length; i++) {
+                if (sections[i].qs.includes(currentQ)) {
+                    sectionName = sections[i].name;
+                    sectionIdx = i;
+                    break;
+                }
+            }
+            document.getElementById('progressLabel').textContent = `Section ${sectionIdx + 1} of 4 — ${sectionName}`;
+
+            // Dots
+            for (let i = 0; i < 4; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                dot.className = 'section-dot';
+                if (i < sectionIdx) dot.classList.add('completed');
+                else if (i === sectionIdx) dot.classList.add('active');
+            }
+        }
+
+        function selectOption(btn, value, qId) {
+            const card = btn.closest('.question-card');
+            card.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            answers[qId] = value;
+
+            const nextBtn = card.querySelector('.btn-next');
+            if (nextBtn) nextBtn.disabled = false;
+        }
+
+        function toggleCheck(btn, value, qId) {
+            btn.classList.toggle('selected');
+            if (!multiAnswers[qId]) multiAnswers[qId] = [];
+            const idx = multiAnswers[qId].indexOf(value);
+            if (idx > -1) multiAnswers[qId].splice(idx, 1);
+            else multiAnswers[qId].push(value);
+        }
+
+        function updateSlider() {
+            const val = document.getElementById('stressSlider').value;
+            document.getElementById('stressNum').textContent = val;
+            document.getElementById('stressText').textContent = stressLabels[val];
+            answers['q3'] = parseInt(val);
+        }
+
+        function nextQuestion(qId) {
+            // Save textarea
+            if (qId === 'q12') return;
+            if (currentQ < 12) {
+                currentQ++;
+                showQuestion(currentQ);
+                updateProgress();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQ > 1) {
+                currentQ--;
+                showQuestion(currentQ);
+                updateProgress();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Initialize slider answer
+        answers['q3'] = 5;
+
+        function calculateScores() {
+            // Mood score (0-3)
+            const moodMap = { great: 0, okay: 1, low: 2, very_low: 3 };
+            const moodScore = moodMap[answers.q1] ?? 1;
+
+            // Anxiety score (0-3)
+            const anxietyMap = { rarely: 0, sometimes: 1, often: 2, always: 3 };
+            const anxietyScore = anxietyMap[answers.q2] ?? 1;
+
+            // Stress (1-10 → 0-3)
+            const stressRaw = answers.q3 ?? 5;
+            const stressScore = stressRaw <= 3 ? 0 : stressRaw <= 5 ? 1 : stressRaw <= 7 ? 2 : 3;
+
+            // Sleep (0-3)
+            const sleepMap = { good: 0, fair: 1, poor: 2, very_poor: 3 };
+            const sleepScore = sleepMap[answers.q4] ?? 1;
+
+            // Depression (0-3)
+            const depMap = { not_at_all: 0, slightly: 1, moderately: 2, severely: 3 };
+            const depScore = depMap[answers.q6] ?? 0;
+
+            // Physical (0-3)
+            const physMap = { none: 0, mild: 1, moderate: 2, severe: 3 };
+            const physScore = physMap[answers.q8] ?? 0;
+
+            const total = moodScore + anxietyScore + stressScore + sleepScore + depScore + physScore;
+            const maxTotal = 18;
+
+            return { moodScore, anxietyScore, stressScore, sleepScore, depScore, physScore, total, maxTotal };
+        }
+
+        function getSeverity(score) {
+            if (score <= 5) return 'low';
+            if (score <= 11) return 'moderate';
+            return 'high';
+        }
+
+        function submitAssessment() {
+            answers['q12'] = document.getElementById('q12text').value;
+            answers['q3'] = parseInt(document.getElementById('stressSlider').value);
+
+            // Save to localStorage
+            const assessmentData = {
+                answers,
+                multiAnswers,
+                timestamp: new Date().toISOString(),
+                completed: true
+            };
+            localStorage.setItem('cbt_assessment', JSON.stringify(assessmentData));
+
+            // Save to backend if logged in
+            saveToBackend(assessmentData);
+
+            // Show results
+            showResults();
+        }
+
+        async function saveToBackend(data) {
+            const isAuth = localStorage.getItem('isAuthenticated') === 'true';
+            if (!isAuth) return;
+            try {
+                await fetch('http://localhost:8001/dashboard/api/user-settings/', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ assessment_data: data })
+                });
+            } catch (e) { console.log('Backend save skipped'); }
+        }
+
+        function showResults() {
+            // Hide all questions
+            questions.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.remove('active');
+            });
+            document.getElementById('progressContainer').style.display = 'none';
+            document.getElementById('introSection').style.display = 'none';
+
+            const scores = calculateScores();
+            const severity = getSeverity(scores.total);
+
+            // Emoji & title
+            const emojis = { low: '🌱', moderate: '🌤️', high: '⛈️' };
+            const titles = { low: 'Good Foundation!', moderate: 'Room to Grow', high: 'You Need Support' };
+            const subtitles = {
+                low: "You're managing well! Let's build on your strengths.",
+                moderate: "You're facing some challenges. A CBT plan can make a real difference.",
+                high: "You're going through a tough time. Professional support + CBT can help."
+            };
+
+            document.getElementById('resultsEmoji').textContent = emojis[severity];
+            document.getElementById('resultsTitle').textContent = titles[severity];
+            document.getElementById('resultsSubtitle').textContent = subtitles[severity];
+
+            // Score rings
+            const ringData = [
+                { label: 'Mood', score: scores.moodScore, max: 3 },
+                { label: 'Anxiety', score: scores.anxietyScore, max: 3 },
+                { label: 'Sleep', score: scores.sleepScore, max: 3 },
+                { label: 'Overall', score: scores.total, max: 18 }
+            ];
+            document.getElementById('scoreRings').innerHTML = ringData.map(r => {
+                const sev = r.label === 'Overall' ? severity : getSeverity(r.score * 3);
+                return `<div class="score-ring-item">
+                    <div class="score-ring ${sev}">
+                        <span class="score-ring-num">${r.score}</span>
+                        <span class="score-ring-max">/${r.max}</span>
+                    </div>
+                    <div class="score-ring-label">${r.label}</div>
+                </div>`;
+            }).join('');
+
+            // Severity badge
+            const badge = document.getElementById('severityBadge');
+            badge.className = `severity-badge ${severity}`;
+            const badgeTexts = { low: '✅ Low Concern — Keep it up!', moderate: '⚠️ Moderate Concern — Action recommended', high: '🔴 High Concern — Seek support soon' };
+            document.getElementById('severityText').textContent = badgeTexts[severity];
+
+            // CBT Techniques
+            const techniques = generateTechniques(scores, severity);
+            document.getElementById('techniquesList').innerHTML = techniques.map(t =>
+                `<div class="technique-item">
+                    <div class="technique-icon" style="background:${t.bg}">${t.icon}</div>
+                    <div>
+                        <h4>${t.name}</h4>
+                        <p>${t.desc}</p>
+                    </div>
+                </div>`
+            ).join('');
+
+            // Recommendations
+            const recs = generateRecommendations(severity, scores);
+            document.getElementById('recommendationsGrid').innerHTML = recs.map(r =>
+                `<div class="rec-card">
+                    <div class="rec-icon" style="background:${r.bg}; color:${r.color}">${r.icon}</div>
+                    <h3>${r.title}</h3>
+                    <p>${r.desc}</p>
+                </div>`
+            ).join('');
+
+            document.getElementById('resultsPage').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function generateTechniques(scores, severity) {
+            const all = [
+                { name: 'Thought Records', desc: 'Identify and challenge negative automatic thoughts daily', icon: '📝', bg: '#eff6ff' },
+                { name: 'Behavioral Activation', desc: 'Schedule meaningful activities to boost mood and energy', icon: '🎯', bg: '#f0fdf4' },
+                { name: 'Progressive Muscle Relaxation', desc: '15-min daily practice to release physical tension', icon: '🧘', bg: '#fdf4ff' },
+                { name: 'Cognitive Restructuring', desc: 'Replace distorted thoughts with balanced perspectives', icon: '🔄', bg: '#fff7ed' },
+                { name: 'Mindfulness Meditation', desc: 'Daily 10-min mindfulness to stay present and reduce rumination', icon: '🌿', bg: '#ecfdf5' },
+                { name: 'Sleep Hygiene Protocol', desc: 'Evidence-based routines for better sleep quality', icon: '🌙', bg: '#f0f9ff' },
+                { name: 'Exposure Hierarchy', desc: 'Gradually face avoided situations to reduce anxiety', icon: '🪜', bg: '#fef3c7' },
+                { name: 'Worry Time Technique', desc: 'Schedule 20 mins daily for worries to reduce anxiety spread', icon: '⏰', bg: '#fce7f3' }
+            ];
+
+            // Pick based on scores
+            const selected = [];
+            if (scores.anxietyScore >= 1) selected.push(all[6], all[7]);
+            if (scores.moodScore >= 1) selected.push(all[1], all[0]);
+            if (scores.sleepScore >= 1) selected.push(all[5]);
+            selected.push(all[3], all[4]);
+
+            return [...new Set(selected)].slice(0, 4);
+        }
+
+        function generateRecommendations(severity, scores) {
+            const base = [
+                { icon: '📓', title: 'Daily Mood Journal', desc: 'Track your emotions and thoughts every day to spot patterns.', bg: '#eff6ff', color: '#2563eb' },
+                { icon: '🎯', title: 'Set Weekly Goals', desc: 'Start with 2-3 small achievable goals to build momentum.', bg: '#f0fdf4', color: '#059669' },
+                { icon: '🧘', title: 'Meditation Practice', desc: '10 minutes of guided meditation daily reduces stress by 40%.', bg: '#fdf4ff', color: '#7c3aed' },
+                { icon: '📅', title: 'Book a Session', desc: 'A professional therapist can accelerate your progress significantly.', bg: '#fff7ed', color: '#ea580c' }
+            ];
+            if (severity === 'high') base.push({ icon: '🆘', title: 'Crisis Support', desc: 'Access 24/7 crisis support if you need immediate help.', bg: '#fee2e2', color: '#dc2626' });
+            return base.slice(0, 4);
+        }
+
+        function goToDashboard() {
+            const isAuth = localStorage.getItem('isAuthenticated') === 'true';
+            if (isAuth) window.location.href = 'dashboard.html';
+            else window.location.href = 'index.html';
+        }
+
+        function retakeAssessment() {
+            Object.keys(answers).forEach(k => delete answers[k]);
+            Object.keys(multiAnswers).forEach(k => multiAnswers[k] = []);
+            currentQ = 0;
+            document.getElementById('resultsPage').classList.remove('active');
+            document.getElementById('introSection').style.display = 'block';
+            questions.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.classList.remove('active');
+                    el.querySelectorAll('.option-btn, .check-btn').forEach(b => b.classList.remove('selected'));
+                    el.querySelectorAll('.btn-next').forEach(b => {
+                        if (b.getAttribute('onclick') !== 'startAssessment()' && b.getAttribute('onclick') !== "nextQuestion('q3')" && b.getAttribute('onclick') !== "nextQuestion('q5')" && b.getAttribute('onclick') !== "nextQuestion('q7')" && b.getAttribute('onclick') !== "nextQuestion('q10')" && b.getAttribute('onclick') !== "nextQuestion('q11')")
+                            b.disabled = true;
+                    });
+                }
+            });
+            document.getElementById('startCard').classList.add('active');
+            document.getElementById('progressContainer').style.display = 'none';
+            document.getElementById('stressSlider').value = 5;
+            document.getElementById('stressNum').textContent = '5';
+            document.getElementById('stressText').textContent = 'Moderate stress';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

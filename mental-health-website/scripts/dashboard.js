@@ -11,8 +11,8 @@ let breathingTimer = null;
 let isDemoMode = false; // Flag to track if we're in demo mode
 
 // API Configuration
-const API_BASE_URL = 'http://localhost:8000';
-const CHAT_WS_URL = 'ws://localhost:8000';
+const API_BASE_URL = 'http://localhost:8001';
+const CHAT_WS_URL = 'ws://localhost:8001';
 
 // API Endpoints
 const API_ENDPOINTS = {
@@ -143,7 +143,7 @@ async function verifyAuthWithBackend() {
     
     try {
         console.log('Verifying authentication with backend...');
-        const response = await fetch('http://localhost:8000/users/auth/status/', {
+        const response = await fetch('http://localhost:8001/users/auth/status/', {
             credentials: 'include',
             headers: {
                 'Content-Type': 'application/json',
@@ -205,7 +205,7 @@ function redirectToLogin() {
 // Load user profile data from backend
 async function loadUserProfileFromBackend() {
     try {
-        const response = await fetch('http://localhost:8000/users/auth/profile/', {
+        const response = await fetch('http://localhost:8001/users/auth/profile/', {
             credentials: 'include',
             headers: {
                 'Content-Type': 'application/json',
@@ -3396,9 +3396,26 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // Logout function
-function logout() {
+// Logout function
+async function logout() {
+    // Saari keys clear karo
+    localStorage.removeItem('user');
+    localStorage.removeItem('isAuthenticated');
+    localStorage.removeItem('loginTime');
+    localStorage.removeItem('isDemoAccount');
     localStorage.removeItem('mindwell_user');
-    sessionStorage.removeItem('mindwell_user');
+    sessionStorage.clear();
+
+    try {
+        await fetch('http://localhost:8001/users/auth/logout/', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+        });
+    } catch (error) {
+        console.error('Logout error:', error);
+    }
+
     window.location.href = 'index.html';
 }
 

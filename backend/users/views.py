@@ -119,6 +119,7 @@ class LoginView(View):
                 'message': 'An error occurred during login'
             }, status=500)
 
+@method_decorator(csrf_exempt, name='dispatch')
 class LogoutView(View):
     def post(self, request):
         logout(request)
